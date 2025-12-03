@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn dev-template:*)",
+      "Bash(yarn dev)",
+      "Bash(mv:*)",
+      "Bash(taskkill:*)",
+      "Bash(pkill:*)",
+      "Bash(ren \"my-workflow-chat\" \"docx\")",
+      "Bash(lsof:*)",
+      "Bash(powershell -Command \"Rename-Item -Path ''D:\\tldraw\\templates\\my-workflow-chat'' -NewName ''docx'' -Force\")",
+      "Bash(rm:*)",
+      "Bash(cp:*)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git config:*)",
+      "Bash(git branch:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nchore(templates): rename my-workflow-chat template to docx\n\n改动范围：\n• templates/docx - 重命名文件夹从 my-workflow-chat 改为 docx\n\n解决方案：\n1. 将 my-workflow-chat 文件夹重命名为 docx\n2. 表示新的文本处理形式的模板\n\n测试验证：\n✓ 文件夹成功重命名\n✓ 所有文件内容保留完整\n\n🤖 Generated with Claude Code (https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
