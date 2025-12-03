@@ -9,6 +9,7 @@ import {
 	useEditor,
 	useValue,
 } from 'tldraw'
+import { ExampleSidebar } from './components/ExampleSidebar.tsx'
 import { OnCanvasComponentPicker } from './components/OnCanvasComponentPicker.tsx'
 import { WorkflowRegions } from './components/WorkflowRegions.tsx'
 import { overrides, WorkflowToolbar } from './components/WorkflowToolbar.tsx'
@@ -67,37 +68,45 @@ const options: Partial<TldrawOptions> = {
 	maxPages: 1,
 }
 
+// ==================== Main Editor Component ====================
+function EditorContent() {
+	return (
+		<Tldraw
+			persistenceKey="workflow"
+			options={options}
+			overrides={overrides}
+			shapeUtils={shapeUtils}
+			bindingUtils={bindingUtils}
+			components={components}
+			onMount={(editor) => {
+				;(window as any).editor = editor
+				if (!editor.getCurrentPageShapes().some((s) => s.type === 'node')) {
+					editor.createShape({ type: 'node', x: 200, y: 200 })
+				}
+
+				editor.user.updateUserPreferences({ isSnapMode: true })
+
+				// Add our custom pointing port tool to the select tool's state machine
+				// This allows users to create connections by pointing at ports
+				editor.getStateDescendant('select')!.addChild(PointingPort)
+
+				// Ensure connections always stay at the bottom of the shape stack
+				// This prevents them from covering other shapes
+				keepConnectionsAtBottom(editor)
+
+				// Disable transparency for workflow shapes
+				disableTransparency(editor, ['node', 'connection'])
+			}}
+		/>
+	)
+}
+
+// ==================== App with Sidebar ====================
 function App() {
 	return (
-		<div style={{ position: 'fixed', inset: 0 }}>
-			<Tldraw
-				persistenceKey="workflow"
-				options={options}
-				overrides={overrides}
-				shapeUtils={shapeUtils}
-				bindingUtils={bindingUtils}
-				components={components}
-				onMount={(editor) => {
-					;(window as any).editor = editor
-					if (!editor.getCurrentPageShapes().some((s) => s.type === 'node')) {
-						editor.createShape({ type: 'node', x: 200, y: 200 })
-					}
-
-					editor.user.updateUserPreferences({ isSnapMode: true })
-
-					// Add our custom pointing port tool to the select tool's state machine
-					// This allows users to create connections by pointing at ports
-					editor.getStateDescendant('select')!.addChild(PointingPort)
-
-					// Ensure connections always stay at the bottom of the shape stack
-					// This prevents them from covering other shapes
-					keepConnectionsAtBottom(editor)
-
-					// Disable transparency for workflow shapes
-					disableTransparency(editor, ['node', 'connection'])
-				}}
-			/>
-		</div>
+		<ExampleSidebar>
+			<EditorContent />
+		</ExampleSidebar>
 	)
 }
 
