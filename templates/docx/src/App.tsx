@@ -45,7 +45,7 @@ const components: TLComponents = {
 		</>
 	),
 
-	MenuPanel: () => null,
+	// MenuPanel: () => null,  // 取消注释来隐藏菜单栏
 	StylePanel: () => {
 		const editor = useEditor()
 		const shouldShowStylePanel = useValue(
